@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FacilServ — Do pedido à nota fiscal, em um único fluxo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#content" class="skip-link">Pular para o conteúdo</a>
+
+  <header class="shell-header" id="shell-header">
+    <div class="header-inner container">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+
+      <a href="#" class="brand" data-route="home" aria-label="FacilServ — início">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" />
+          <path d="M2 17l10 5 10-5" />
+          <path d="M2 12l10 5 10-5" />
+        </svg>
+        <span class="brand-name">FacilServ</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Menu principal" aria-hidden="false"></nav>
+
+      <div class="sync-status" id="sync-status" title="Status da sincronização">
+        <span class="sync-dot" id="sync-dot"></span>
+        <span class="sync-label" id="sync-label">Local</span>
+      </div>
+      <div class="header-actions" id="header-actions"></div>
+    </div>
+    <div class="drawer-backdrop" aria-hidden="true"></div>
+  </header>
+
+  <main id="content">
+    <!-- ============ LANDING PAGE (primeira impressão / marketing) ============ -->
+    <section class="view" id="view-home">
+      <div class="container page-hero">
+        <div class="hero-content">
+          <span class="hero-kicker">Marketplace de serviços para empresas</span>
+          <h1 class="hero-title">Do pedido à nota fiscal,<br/>em um único fluxo auditável.</h1>
+          <p class="hero-sub">
+            Contrate, acompanhe marcos, aprove entregas, libere pagamentos com retenção
+            e receba notas fiscais — tudo no mesmo lugar, sem planilha e sem surpresa.
+          </p>
+          <div class="hero-actions">
+            <a href="#" class="btn btn-primary btn-lg" data-route="new-order">Criar meu primeiro pedido</a>
+            <a href="#" class="btn btn-outline btn-lg" data-route="how">Como funciona</a>
+            <button class="btn btn-ghost btn-lg" onclick="appEnterProvider()">Sou prestador</button>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-item"><span class="trust-dot"></span><span>Comissão exibida antes de confirmar</span></div>
+            <div class="trust-item"><span class="trust-dot"></span><span>Pagamento retido até o aceite</span></div>
+            <div class="trust-item"><span class="trust-dot"></span><span>NFS-e emitida automaticamente</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="badge badge-success">Rastreável</div>
+            <div class="hero-step">1</div>
+            <div class="hero-card-text">
+              <div class="hero-step-title">Criar pedido</div>
+              <p class="hero-step-desc">Escopo, marcos, prazo e critérios de aceite.</p>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="badge badge-warning">Em execução</div>
+            <div class="hero-step">2</div>
+            <div class="hero-card-text">
+              <div class="hero-step-title">Acompanhar entrega</div>
+              <p class="hero-step-desc">Evidências anexadas em cada marco.</p>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="badge badge-draft">Aprovar</div>
+            <div class="hero-step">3</div>
+            <div class="hero-card-text">
+              <div class="hero-step-title">Aceite e pagamento</div>
+              <p class="hero-step-desc">Liberação do escrow e notas fiscais.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-header">
+          <h2>Por que empresas escolhem o FacilServ</h2>
+          <p class="section-sub">Resolvemos os quatro pontos que quebram a contratação de serviços.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">📋</div>
+            <h3>Pedido bem especificado</h3>
+            <p>Escopo, marcos, critérios de aceite e anexos já nascem como contrato operacional. Adeus ao retrabalho.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">👀</div>
+            <h3>Acompanhamento transparente</h3>
+            <p>Cliente e prestador veem o mesmo status, em tempo real. Nada fica no WhatsApp.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💳</div>
+            <h3>Pagamento seguro (escrow)</h3>
+            <p>Valor retido na contratação, liberado só após o aceite. Split automático com comissão da plataforma.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🧾</div>
+            <h3>Nota fiscal integrada</h3>
+            <p>NFS-e do prestador e da comissão geradas a partir do pagamento, com rastreio de rejeições.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section cta-section">
+        <div class="cta-card">
+          <div>
+            <h2>Pronto para contratar sem dor de cabeça?</h2>
+            <p>Crie seu primeiro pedido em minutos. Pagamento retido, nota fiscal e rastreio incluídos.</p>
+          </div>
+          <a href="#" class="btn btn-primary btn-lg" data-route="new-order">Criar primeiro pedido</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAINEL (após login / uso) ============ -->
+    <section class="view" id="view-dashboard">
+      <div class="container page-header">
+        <h1>Painel de pedidos</h1>
+        <p class="sub">Acompanhe o status dos seus pedidos em tempo real.</p>
+        <div class="actions-row">
+          <a href="#" class="btn btn-sm" data-route="new-order">+ Novo pedido</a>
+        </div>
+      </div>
+      <div class="container">
+        <div class="stats-grid" id="stats-grid">
+          <!-- stats injected by JS -->
+        </div>
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Pedidos recentes</h2>
+              <a href="#" class="btn btn-sm" data-route="orders">Ver todos</a>
+            </div>
+            <div class="table-wrap" id="recent-orders">
+              <!-- table injected -->
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Ações rápidas</h2>
+            </div>
+            <div class="quick-actions">
+              <a href="#" class="quick-action" data-route="new-order">
+                <span class="qa-icon">+</span><span>Novo pedido</span>
+              </a>
+              <a href="#" class="quick-action" data-route="providers">
+                <span class="qa-icon">P</span><span>Buscar prestador</span>
+              </a>
+              <a href="#" class="quick-action" data-route="profile">
+                <span class="qa-icon">U</span><span>Meu perfil</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-orders">
+      <div class="container page-header">
+        <h1>Meus pedidos</h1>
+        <div class="actions-row">
+          <a href="#" class="btn" data-route="new-order">+ Novo pedido</a>
+        </div>
+      </div>
+      <div class="container">
+        <div class="filters" id="orders-filters">
+          <!-- filter chips injected -->
+        </div>
+        <div class="card list-card" id="orders-list">
+          <!-- orders injected -->
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-new-order">
+      <div class="container page-header">
+        <h1>Criar pedido</h1>
+        <p class="sub">Defina escopo, marcos, prazo e critérios de aceite.</p>
+      </div>
+      <div class="container narrow">
+        <div class="card">
+          <form id="new-order-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label">Categoria de serviço
+                  <button type="button" class="help-icon" data-tip="Tipo de serviço contratado. Ajuda a ranquear prestadores aderentes ao seu pedido." aria-label="Ajuda sobre categoria">?</button>
+                </label>
+                <select class="form-select" id="order-category" required>
+                  <option value="">Escolha uma categoria</option>
+                  <option value="tecnologia">Tecnologia &amp; TI</option>
+                  <option value="design">Design &amp; Criação</option>
+                  <option value="marketing">Marketing</option>
+                  <option value="reforma">Reformas &amp; Manutenção</option>
+                  <option value="consultoria">Consultoria</option>
+                </select>
+                <span class="field-error" id="err-category"></span>
+              </div>
+              <div class="form-field full">
+                <label class="form-label">Título do pedido
+                  <button type="button" class="help-icon" data-tip="Nome curto e objetivo do que você precisa. Ex.: 'Desenvolvimento de landing page'." aria-label="Ajuda sobre título">?</button>
+                </label>
+                <input type="text" class="form-input" id="order-title" placeholder="Ex: Desenvolvimento de landing page" required />
+                <span class="field-error" id="err-title"></span>
+              </div>
+              <div class="form-field full">
+                <label class="form-label">Descrição / escopo
+                  <button type="button" class="help-icon" data-tip="Detalhe o que deve ser entregue. Quanto mais claro o escopo, menor o risco de retrabalho e disputa." aria-label="Ajuda sobre escopo">?</button>
+                </label>
+                <textarea class="form-textarea" id="order-scope" rows="4" placeholder="O que precisa ser entregue?" required></textarea>
+                <span class="field-error" id="err-scope"></span>
+              </div>
+            <div class="form-field position-rel">
+              <label class="form-label">Orçamento (R$)
+                <button type="button" class="help-icon" data-tip="Valor total que você pagará. A comissão da plataforma (10%) já está inclusa e será exibida antes de confirmar." aria-label="Ajuda sobre orçamento">?</button>
+              </label>
+              <div class="input-prefix">R$</div>
+              <input type="number" class="form-input" id="order-budget" min="0" step="0.01" placeholder="0,00" required />
+              <span class="field-error" id="err-budget"></span>
+            </div>
+              <div class="form-field">
+                <label class="form-label">Prazo (dias úteis)
+                  <button type="button" class="help-icon" data-tip="Prazo total desejado em dias úteis. Considera apenas dias úteis, excluindo fins de semana e feriados." aria-label="Ajuda sobre prazo">?</button>
+                </label>
+                <input type="number" class="form-input" id="order-deadline" min="1" placeholder="7" required />
+                <span class="field-error" id="err-deadline"></span>
+              </div>
+            </div>
+
+            <fieldset class="field-set">
+              <legend class="field-legend">Marcos de entrega</legend>
+              <p class="field-hint">Cada marco deve ter evidência e critério de aceite.</p>
+              <div id="milestones-list">
+                <div class="milestone-row">
+                  <input type="text" class="form-input" placeholder="Nome do marco" />
+                  <textarea class="form-textarea" rows="2" placeholder="Critério de aceite"></textarea>
+                  <button type="button" class="btn btn-ghost btn-sm rem-milestone" aria-label="Remover marco">×</button>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm add-milestone" id="add-milestone">+ Adicionar marco</button>
+            </fieldset>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline" data-route="dashboard">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Criar pedido e reter pagamento</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-order-detail">
+      <div class="container page-header">
+        <h1 id="detail-title">Pedido #000</h1>
+        <span class="badge badge-draft" id="detail-status">Rascunho</span>
+      </div>
+      <div class="container narrow">
+        <div class="detail-grid">
+          <div class="detail-card info-card">
+            <h3>Resumo</h3>
+            <div class="kv-list">
+              <div class="kv"><span class="k">Categoria</span><span class="v" id="d-category">-</span></div>
+              <div class="kv"><span class="k">Orçamento</span><span class="v" id="d-budget">-</span></div>
+              <div class="kv"><span class="k">Prazo</span><span class="v" id="d-deadline">-</span></div>
+              <div class="kv"><span class="k">Prestador</span><span class="v" id="d-provider">-</span></div>
+            </div>
+          </div>
+          <div class="detail-card flow-card">
+            <h3>Fluxo do pedido</h3>
+            <ol class="flow-steps" id="flow-steps">
+              <!-- injected -->
+            </ol>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Marcos e entregas</h3>
+          <div class="milestones-list" id="detail-milestones">
+            <!-- injected -->
+          </div>
+        </div>
+        <div class="card" id="detail-actions">
+          <h3>Ações</h3>
+          <div class="btn-group" id="detail-btn-group">
+            <!-- injected -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-providers">
+      <div class="container page-header">
+        <h1>Prestadores</h1>
+        <p class="sub">Escolha o prestador ideal para o seu pedido.</p>
+      </div>
+      <div class="container">
+        <div class="card list-card" id="providers-list">
+          <!-- injected -->
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-profile">
+      <div class="container page-header">
+        <h1>Meu perfil</h1>
+        <p class="sub">Gerencie seus dados e preferências.</p>
+      </div>
+      <div class="container narrow">
+        <div class="card">
+          <div class="profile-head">
+            <div class="profile-avatar" id="profile-avatar">U</div>
+            <div>
+              <h2 id="profile-name">Convidado</h2>
+              <p id="profile-role">Usuário convidado</p>
+            </div>
+          </div>
+          <form id="profile-form" novalidate class="profile-form">
+            <div class="form-field">
+              <label class="form-label">Nome</label>
+              <input type="text" class="form-input" id="profile-name-input" />
+            </div>
+            <div class="form-field">
+              <label class="form-label">E-mail</label>
+              <input type="email" class="form-input" id="profile-email" />
+            </div>
+            <div class="form-field">
+              <label class="form-label">CPF / CNPJ</label>
+              <input type="text" class="form-input" id="profile-doc" />
+            </div>
+            <button type="submit" class="btn btn-primary">Salvar alterações</button>
+          </form>
+          <div class="mt-3">
+            <button class="btn btn-outline" id="btn-switch-role">Alternar para prestador</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-login">
+      <div class="container page-header center">
+        <h1>Entrar</h1>
+        <p class="sub">Acesse sua conta para continuar.</p>
+      </div>
+      <div class="container narrow">
+        <div class="card narrow">
+          <form id="login-form" novalidate>
+            <div class="form-field">
+              <label class="form-label">E-mail</label>
+              <input type="email" class="form-input" id="login-email" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label">Senha</label>
+              <input type="password" class="form-input" id="login-pass" required />
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline" data-route="home">Continuar como convidado</button>
+              <button type="submit" class="btn btn-primary">Entrar</button>
+            </div>
+          </form>
+          <p class="text-center mt-3">Não tem cadastro? <a href="#" class="link">Começar como prestador</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CATÁLOGO (preço fechado / estilo marketplace) ============ -->
+    <section class="view" id="view-catalog">
+      <div class="container page-header">
+        <h1>Catálogo de serviços</h1>
+        <p class="sub">Preço fechado, marcos definidos e nota fiscal inclusa. Escolha um serviço ou crie um pedido sob medida.</p>
+      </div>
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="catalog-search" class="form-input search-input" placeholder="Buscar serviço, prestador ou palavra-chave..." aria-label="Buscar no catálogo" />
+            <button type="button" class="search-clear" id="catalog-search-clear" aria-label="Limpar busca" hidden>×</button>
+          </div>
+          <div class="catalog-toolbar-actions">
+            <button class="btn btn-primary btn-sm" data-route="new-order">Pedido sob medida</button>
+          </div>
+        </div>
+        <div class="catalog-summary" id="catalog-summary"><!-- injected --></div>
+        <div class="filters" id="catalog-filters"><!-- injected --></div>
+        <div class="catalog-hint" id="catalog-hint" aria-live="polite"></div>
+        <div class="catalog-grid" id="catalog-grid"><!-- injected --></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-bdd">
+      <div class="container page-header">
+        <h1>Specificações (BDD)</h1>
+        <p class="sub">Scenarios executados contra o protótipo (localStorage).</p>
+      </div>
+      <div class="container narrow">
+        <div class="card">
+          <div class="card-header">
+            <h2>Resultados dos scenarios</h2>
+            <div class="btn-group">
+              <button class="btn btn-sm btn-outline" id="btn-sync-now">Sincronizar agora</button>
+              <button class="btn btn-sm btn-outline" id="btn-run-bdd">Executar todos os scenarios</button>
+            </div>
+          </div>
+          <div class="bdd-results" id="bdd-results">
+            <!-- injected -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMO FUNCIONA (detalhado) ============ -->
+    <section class="view" id="view-how">
+      <div class="container page-header center">
+        <h1>Como funciona</h1>
+        <p class="sub">Do pedido à nota fiscal, em um único fluxo auditável — passo a passo.</p>
+      </div>
+      <div class="container narrow">
+        <div class="how-timeline">
+          <div class="how-step">
+            <div class="how-num">1</div>
+            <div class="how-body">
+              <h3>Empresa cadastra o CNPJ e o centro de custo</h3>
+              <p>A empresa informa dados fiscais, define centro de custo e convida aprovadores. Isso garante conformidade e rastreabilidade desde o início.</p>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-num">2</div>
+            <div class="how-body">
+              <h3>Prestador completa o perfil (KYC)</h3>
+              <p>CPF/CNPJ, dados bancários, inscrição municipal e regime tributário. Sem isso não é possível contratar nem emitir nota.</p>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-num">3</div>
+            <div class="how-body">
+              <h3>Empresa cria o pedido a partir de um template</h3>
+              <p>Escopo, marcos, critérios de aceite, prazo e orçamento. O pedido já nasce como contrato operacional.</p>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-num">4</div>
+            <div class="how-body">
+              <h3>Matching e propostas</h3>
+              <p>A plataforma ranqueia prestadores por aderência, reputação e disponibilidade. O prestador envia proposta; a empresa escolhe.</p>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-num">5</div>
+            <div class="how-body">
+              <h3>Pagamento retido (escrow)</h3>
+              <p>Ao confirmar, o valor é capturado e retido em conta de garantia. A comissão (10%) é calculada e exibida com transparência.</p>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-num">6</div>
+            <div class="how-body">
+              <h3>Execução com marcos e evidências</h3>
+              <p>O prestador entrega cada marco com evidência anexada. A empresa acompanha em tempo real.</p>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-num">7</div>
+            <div class="how-body">
+              <h3>Aceite (ou autoaceite por SLA)</h3>
+              <p>A empresa aprova em um clique ou deixa o autoaceite vencer após o prazo configurado. Status muda para APROVADO.</p>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-num">8</div>
+            <div class="how-body">
+              <h3>Liberação do pagamento e split</h3>
+              <p>O evento de aceite dispara a liberação: prestador recebe o líquido e a plataforma recebe a comissão, via Pix no mesmo dia útil.</p>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-num">9</div>
+            <div class="how-body">
+              <h3>Nota fiscal automática</h3>
+              <p>NFS-e do prestador e da comissão são geradas a partir do pagamento, com tratamento de rejeição, cancelamento e reenvio.</p>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-num">10</div>
+            <div class="how-body">
+              <h3>Fechamento e auditoria</h3>
+              <p>Pedido concluído com nota, comprovante, avaliações e trilha de auditoria. Dados prontos para exportação contábil.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cta-card" style="margin-bottom:var(--space-6);">
+          <h2>Pronto para começar?</h2>
+          <div class="hero-actions" style="justify-content:center;margin-top:var(--space-4);">
+            <a href="#" class="btn btn-primary btn-lg" data-route="new-order">Criar pedido (empresa)</a>
+            <button class="btn btn-outline btn-lg" onclick="appEnterProvider()">Área do prestador</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ÁREA DO PRESTADOR ============ -->
+    <section class="view" id="view-provider-dashboard">
+      <div class="container page-header">
+        <h1>Painel do prestador</h1>
+        <p class="sub">Oportunidades, entregas e recebimentos em um só lugar.</p>
+        <div class="actions-row">
+          <a href="#" class="btn btn-sm" data-route="opportunities">Ver oportunidades</a>
+        </div>
+      </div>
+      <div class="container">
+        <div class="stats-grid" id="provider-stats">
+          <!-- injected -->
+        </div>
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header"><h2>Meus trabalhos ativos</h2><a href="#" class="btn btn-sm" data-route="my-jobs">Ver todos</a></div>
+            <div class="table-wrap" id="provider-active-jobs"><!-- injected --></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2>Últimos recebimentos</h2></div>
+            <div id="provider-recent-payments"><!-- injected --></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-opportunities">
+      <div class="container page-header">
+        <h1>Oportunidades</h1>
+        <p class="sub">Pedidos abertos que combinam com seu perfil. Envie sua proposta.</p>
+      </div>
+      <div class="container">
+        <div class="filters" id="opportunities-filters"><!-- injected --></div>
+        <div class="card list-card" id="opportunities-list"><!-- injected --></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-my-jobs">
+      <div class="container page-header">
+        <h1>Meus trabalhos</h1>
+        <p class="sub">Entregue marcos com evidência e acompanhe aprovações.</p>
+      </div>
+      <div class="container">
+        <div class="card list-card" id="my-jobs-list"><!-- injected --></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-earnings">
+      <div class="container page-header">
+        <h1>Ganhos</h1>
+        <p class="sub">Recebimentos liberados após o aceite de cada pedido.</p>
+      </div>
+      <div class="container narrow">
+        <div class="stats-grid" id="earnings-summary"><!-- injected --></div>
+        <div class="card">
+          <div class="card-header"><h2>Histórico de recebimentos</h2></div>
+          <div class="table-wrap" id="earnings-list"><!-- injected --></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-fiscal">
+      <div class="container page-header">
+        <h1>Notas fiscais</h1>
+        <p class="sub">NFS-e emitidas automaticamente a cada pagamento.</p>
+      </div>
+      <div class="container narrow">
+        <div class="card list-card" id="fiscal-list"><!-- injected --></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-provider-profile">
+      <div class="container page-header">
+        <h1>Perfil do prestador (KYC)</h1>
+        <p class="sub">Dados fiscais e bancários obrigatórios para contratar e emitir notas.</p>
+      </div>
+      <div class="container narrow">
+        <div class="card">
+          <div class="profile-head">
+            <div class="profile-avatar" id="pp-avatar">U</div>
+            <div>
+              <h2 id="pp-name">Prestador</h2>
+              <p id="pp-status">Perfil incompleto</p>
+            </div>
+          </div>
+          <form id="provider-profile-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field full">
+                <label class="form-label">Nome / Razão social
+                  <button type="button" class="help-icon" data-tip="Seu nome completo (PF) ou razão social (PJ)." aria-label="Ajuda sobre nome">?</button>
+                </label>
+                <input type="text" class="form-input" id="pp-name-input" />
+              </div>
+              <div class="form-field">
+                <label class="form-label">CPF / CNPJ
+                  <button type="button" class="help-icon" data-tip="Documento fiscal. Obrigatório para emitir NFS-e." aria-label="Ajuda sobre documento">?</button>
+                </label>
+                <input type="text" class="form-input" id="pp-doc" placeholder="000.000.000-00" />
+              </div>
+              <div class="form-field">
+                <label class="form-label">Inscrição municipal
+                  <button type="button" class="help-icon" data-tip="Registro na prefeitura para emissão de nota de serviço (se aplicável)." aria-label="Ajuda sobre inscrição municipal">?</button>
+                </label>
+                <input type="text" class="form-input" id="pp-municipal" />
+              </div>
+              <div class="form-field">
+                <label class="form-label">Regime tributário
+                  <button type="button" class="help-icon" data-tip="MEI, Simples Nacional ou Lucro Presumido. Define regras fiscais aplicáveis." aria-label="Ajuda sobre regime">?</button>
+                </label>
+                <select class="form-select" id="pp-tax">
+                  <option value="">Selecione</option>
+                  <option value="MEI">MEI</option>
+                  <option value="Simples Nacional">Simples Nacional</option>
+                  <option value="Lucro Presumido">Lucro Presumido</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Banco / agência / conta PIX
+                  <button type="button" class="help-icon" data-tip="Dados bancários para receber o pagamento via Pix após o aceite." aria-label="Ajuda sobre dados bancários">?</button>
+                </label>
+                <input type="text" class="form-input" id="pp-bank" placeholder="Banco 001 • ag 1234 • conta 56789-0" />
+              </div>
+              <div class="form-field full">
+                <label class="form-label">E-mail
+                  <button type="button" class="help-icon" data-tip="E-mail para contato e envio de notas fiscais." aria-label="Ajuda sobre e-mail">?</button>
+                </label>
+                <input type="email" class="form-input" id="pp-email" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Salvar perfil</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell-footer">
+    <div class="container footer-inner">
+      <p>FacilServ — Protótipo MVP &bull; Dados em <code>localStorage</code> &bull; Sem backend</p>
+      <p class="small">Do pedido à nota fiscal, em um único fluxo auditável.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" aria-live="polite" aria-atomic="true"></div>
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true"></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="modal-close" id="modal-close" aria-label="Fechar">×</button>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
