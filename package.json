@@ -2,6 +2,7 @@
   "name": "facilserv-prototype",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Protótipo FacilServ — HTML, CSS e JS moderno, persistência em localStorage com sincronização Supabase.",
   "scripts": {
     "dev": "python -m http.server 5173 -b 127.0.0.1",
